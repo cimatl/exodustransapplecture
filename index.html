@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXODUS — As God Is, So We Are</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Noto+Serif+KR:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1208;--parchment:#f5eed8;--sand:#e8dfc0;--linen:#ede5cc;
+  --rust:#8b3a1a;--gold:#b8860b;--gold-lt:#d4a843;
+  --blue-deep:#1a3a5c;--blue-mid:#2e5f8a;--blue-lt:#d4e4f0;
+  --green:#1d5c2e;--muted:#6b5c40;
+  --serif-en:'Cormorant Garamond',Georgia,serif;
+  --serif-ko:'Noto Serif KR','Cormorant Garamond',serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--parchment);color:var(--ink);font-family:var(--serif-en);font-size:17px;line-height:1.8;min-height:100vh}
+body.ko{font-family:var(--serif-ko)}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.45}
+
+/* TOP BAR */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:500;background:var(--blue-deep);display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:54px;box-shadow:0 2px 16px rgba(0,0,0,.3)}
+#topbar .brand{font-family:var(--serif-en);font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold-lt)}
+.lang-btn{background:transparent;border:1px solid rgba(212,168,67,.4);color:#ccc;padding:4px 14px;border-radius:20px;font-size:12px;letter-spacing:1px;cursor:pointer;transition:all .2s;font-family:var(--serif-en)}
+.lang-btn.active,.lang-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700}
+
+/* HERO */
+#hero{padding-top:54px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(160deg,#0d1e2e 0%,#1a3a5c 45%,#2e1a08 100%)}
+.hero-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(100px,22vw,300px);font-weight:700;color:rgba(255,255,255,.025);user-select:none;letter-spacing:-8px;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-2%,0)}to{transform:translate(2%,-1%)}}
+.hero-inner{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:60px 40px;text-align:center}
+.hero-eyebrow{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold-lt);margin-bottom:24px;opacity:0;animation:fadeUp .8s .2s forwards}
+.hero-h1{font-size:clamp(50px,10vw,90px);font-weight:300;color:#fff;line-height:1;letter-spacing:8px;text-transform:uppercase;opacity:0;animation:fadeUp .8s .4s forwards}
+.hero-h1 span{color:var(--gold-lt);font-weight:700}
+.hero-sub{font-size:clamp(13px,1.8vw,18px);color:rgba(255,255,255,.75);margin-top:18px;font-style:italic;font-weight:300;opacity:0;animation:fadeUp .8s .6s forwards}
+.hero-triad{display:flex;justify-content:center;margin:44px 0 36px;opacity:0;animation:fadeUp .8s .8s forwards}
+.triad-item{padding:18px 28px;border:1px solid rgba(212,168,67,.3);text-align:center}
+.triad-item+.triad-item{border-left:none}
+.triad-item .t-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-lt);display:block;margin-bottom:4px}
+.triad-item .t-word{font-size:26px;font-weight:700;color:#fff}
+.hero-btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);padding:14px 44px;font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;font-family:var(--serif-en);transition:all .25s;opacity:0;animation:fadeUp .8s 1s forwards}
+.hero-btn:hover{background:var(--gold-lt);transform:translateY(-2px)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+#nav{position:sticky;top:54px;z-index:400;background:var(--blue-deep);border-bottom:2px solid var(--gold);overflow-x:auto}
+#nav ul{display:flex;list-style:none;padding:0 20px;min-width:max-content}
+.nav-link{display:block;padding:13px 16px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;font-family:var(--serif-en)}
+.nav-link:hover,.nav-link.active{color:var(--gold-lt);border-bottom-color:var(--gold)}
+
+/* CONTENT */
+#content{max-width:900px;margin:0 auto;padding:64px 32px}
+.section{display:none;animation:secIn .35s ease}
+.section.active{display:block}
+@keyframes secIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* PART HEADER */
+.part-header{text-align:center;padding:44px 0 36px;border-bottom:1px solid var(--sand);margin-bottom:44px}
+.part-tag{display:inline-block;font-size:10px;letter-spacing:5px;text-transform:uppercase;background:var(--blue-deep);color:var(--gold-lt);padding:4px 16px;border-radius:2px;margin-bottom:14px}
+.part-title{font-size:clamp(26px,5vw,46px);font-weight:300;color:var(--blue-deep);line-height:1.2}
+.part-title em{color:var(--rust);font-weight:600;font-style:normal}
+.part-sub{font-size:15px;color:var(--muted);margin-top:6px;font-style:italic}
+
+/* TYPOGRAPHY */
+h3.ch{font-size:clamp(18px,3vw,28px);font-weight:600;color:var(--blue-deep);margin:44px 0 14px;padding-bottom:7px;border-bottom:2px solid var(--blue-lt)}
+h4.sh{font-size:17px;font-weight:600;color:var(--rust);margin:28px 0 8px}
+p{margin-bottom:18px;line-height:1.85}
+
+/* CALLOUT */
+.callout{border-left:4px solid var(--blue-mid);background:var(--blue-lt);padding:18px 22px;margin:24px 0;border-radius:0 4px 4px 0}
+.callout.gold{border-left-color:var(--gold);background:#fef9ec}
+.callout.green{border-left-color:var(--green);background:#edf7f0}
+.callout-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blue-mid);font-weight:700;margin-bottom:8px}
+.callout.gold .callout-title{color:var(--gold)}
+.callout.green .callout-title{color:var(--green)}
+.callout p{margin:4px 0;font-size:15px}
+
+/* TRIAD BOX */
+.triad-box{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--sand);margin:24px 0;overflow:hidden;border-radius:4px}
+.tb-item{padding:18px 14px;text-align:center;border-right:1px solid var(--sand)}
+.tb-item:last-child{border-right:none}
+.tb-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:5px}
+.tb-word{font-size:22px;font-weight:700}
+.tb-sub{font-size:12px;margin-top:5px;line-height:1.4}
+.tb-where{background:#e8f0f8}.tb-where .tb-label{color:var(--blue-mid)}.tb-where .tb-word{color:var(--blue-deep)}
+.tb-who{background:#fef9ec}.tb-who .tb-label{color:var(--gold)}.tb-who .tb-word{color:#7a5c00}
+.tb-what{background:#edf7f0}.tb-what .tb-label{color:var(--green)}.tb-what .tb-word{color:#0d3d1a}
+
+/* SCHOLAR */
+.scholar{border:1px solid var(--gold);border-left:5px solid var(--gold);background:#fdfaf0;padding:18px 22px;margin:24px 0;border-radius:0 4px 4px 0}
+.scholar-name{font-size:19px;font-weight:700;color:#7a5c00;margin-bottom:3px}
+.scholar-works{font-size:13px;color:var(--muted);font-style:italic}
+
+/* TABLE */
+.dt{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}
+.dt th{background:var(--blue-deep);color:#fff;padding:9px 12px;text-align:left;font-weight:600;font-size:11px;letter-spacing:1px}
+.dt td{padding:9px 12px;border-bottom:1px solid var(--sand);vertical-align:top;line-height:1.6}
+.dt tr:nth-child(even) td{background:var(--linen)}
+.dt td:first-child{color:var(--blue-mid);font-weight:600;white-space:nowrap}
+
+/* KEY VERSE */
+.kv{background:var(--blue-deep);color:#fff;padding:26px 30px;margin:28px 0;border-radius:4px;position:relative}
+.kv::before{content:'"';position:absolute;top:-8px;left:22px;font-size:70px;color:var(--gold-lt);line-height:1;font-family:Georgia,serif}
+.kv-text{font-size:17px;font-style:italic;font-weight:300;line-height:1.7;color:#fff;margin-bottom:7px}
+.kv-ref{font-size:11px;letter-spacing:2px;color:var(--gold-lt);text-transform:uppercase}
+
+/* ACCORDION */
+.acc{border:1px solid var(--sand);border-radius:4px;overflow:hidden;margin-bottom:14px;transition:box-shadow .2s}
+.acc:hover{box-shadow:0 3px 18px rgba(26,18,8,.14)}
+.acc-head{display:flex;align-items:center;gap:0;background:var(--blue-deep);color:#fff;cursor:pointer;padding:15px 18px;user-select:none;border:none;width:100%;text-align:left}
+.acc-tag{font-size:10px;letter-spacing:3px;color:var(--gold-lt);text-transform:uppercase;white-space:nowrap;margin-right:14px;border-right:1px solid rgba(255,255,255,.2);padding-right:14px;flex-shrink:0}
+.acc-title{font-size:16px;font-weight:600;flex:1;font-family:var(--serif-en)}
+.acc-arrow{font-size:12px;color:var(--gold-lt);transition:transform .3s;flex-shrink:0}
+.acc.open .acc-arrow{transform:rotate(180deg)}
+.acc-body{display:none;padding:22px;background:#fff;border-top:2px solid var(--gold)}
+.acc.open .acc-body{display:block}
+.acc-body p{font-size:15px}
+
+/* THEME CARDS */
+.theme-card{border:1px solid var(--sand);border-radius:4px;margin:16px 0;overflow:hidden}
+.theme-head{background:linear-gradient(135deg,var(--blue-deep) 0%,var(--blue-mid) 100%);color:#fff;padding:18px 22px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border:none;width:100%;text-align:left}
+.theme-num{font-size:10px;letter-spacing:3px;color:var(--gold-lt);text-transform:uppercase;display:block;margin-bottom:3px;font-family:var(--serif-en)}
+.theme-title{font-size:17px;font-weight:600;font-family:var(--serif-en)}
+.theme-arrow{font-size:12px;color:var(--gold-lt);transition:transform .3s;flex-shrink:0}
+.theme-card.open .theme-arrow{transform:rotate(180deg)}
+.theme-body{display:none;padding:26px;background:#fff}
+.theme-card.open .theme-body{display:block}
+.theme-body p{font-size:15px}
+
+/* KSUWT */
+.ksuwt{display:grid;gap:14px;margin:24px 0}
+.k-item{display:grid;grid-template-columns:72px 1fr;border:1px solid var(--sand);border-radius:4px;overflow:hidden}
+.k-letter{display:flex;align-items:center;justify-content:center;background:var(--blue-deep);color:var(--gold-lt);font-size:30px;font-weight:700;font-family:var(--serif-en)}
+.k-body{padding:14px 18px}
+.k-title{font-weight:700;color:var(--blue-deep);margin-bottom:3px;font-size:15px}
+.k-body p{font-size:14px;margin:0}
+
+/* QUIZ */
+.quiz-progress{display:flex;gap:5px;margin-bottom:32px;justify-content:center}
+.qp-dot{width:30px;height:4px;border-radius:2px;background:var(--sand);transition:background .3s}
+.qp-dot.done{background:var(--green)}
+.qp-dot.current{background:var(--gold)}
+.q-card{background:#fff;border:1px solid var(--sand);border-radius:4px;padding:32px 36px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:none}
+.q-card.active{display:block;animation:secIn .35s ease}
+.q-num{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}
+.q-text{font-size:clamp(16px,2.2vw,20px);font-weight:600;color:var(--blue-deep);margin-bottom:24px;line-height:1.5}
+.q-text-ko{font-family:var(--serif-ko);font-size:clamp(14px,1.8vw,17px);color:var(--muted);margin-bottom:24px;line-height:1.65;display:none;font-style:italic}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;align-items:flex-start;gap:12px;padding:12px 18px;border:2px solid var(--sand);border-radius:4px;cursor:pointer;transition:all .2s;background:var(--parchment);font-size:15px;line-height:1.5;text-align:left;width:100%;font-family:var(--serif-en)}
+.q-opt:hover:not(.disabled){border-color:var(--blue-mid);background:var(--blue-lt)}
+.opt-circle{width:26px;height:26px;flex-shrink:0;border:2px solid var(--blue-mid);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--blue-mid);transition:all .2s;margin-top:1px}
+.q-opt.selected .opt-circle{background:var(--blue-mid);color:#fff}
+.q-opt.correct{border-color:var(--green)!important;background:#edf7f0!important}
+.q-opt.correct .opt-circle{background:var(--green)!important;border-color:var(--green)!important;color:#fff!important}
+.q-opt.wrong{border-color:var(--rust)!important;background:#fdf0ec!important}
+.q-opt.wrong .opt-circle{background:var(--rust)!important;border-color:var(--rust)!important;color:#fff!important}
+.q-opt.disabled{cursor:default}
+.opt-ko{display:none;font-family:var(--serif-ko);font-size:12px;color:var(--muted);margin-top:2px}
+.q-exp{display:none;margin-top:20px;background:var(--linen);border-left:4px solid var(--gold);padding:16px 20px;border-radius:0 4px 4px 0}
+.q-exp.show{display:block;animation:fadeUp .3s ease}
+.exp-head{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:7px}
+.q-exp p{font-size:14px;margin:0}
+.exp-ko{font-family:var(--serif-ko);font-size:13px;color:var(--muted);margin-top:8px!important;font-style:italic;display:none}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+.qbtn{padding:11px 28px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;transition:all .2s;font-family:var(--serif-en);border-radius:4px}
+.qbtn.pri{background:var(--blue-deep);color:#fff}
+.qbtn.pri:hover{background:var(--blue-mid)}
+.qbtn.sec{background:var(--sand);color:var(--ink)}
+.qbtn.sec:hover{background:var(--linen)}
+.qbtn:disabled{opacity:.4;cursor:not-allowed}
+
+/* RESULT */
+#quiz-result{display:none;text-align:center;padding:56px 36px;background:#fff;border:1px solid var(--sand);border-radius:4px}
+#quiz-result.show{display:block;animation:secIn .4s ease}
+.score-ring{width:130px;height:130px;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:var(--blue-deep);box-shadow:0 0 0 8px var(--parchment),0 0 0 10px var(--sand)}
+.res-title{font-size:26px;color:var(--blue-deep);margin-bottom:7px}
+.res-ko{font-family:var(--serif-ko);font-size:17px;color:var(--muted);margin-bottom:16px}
+.res-msg{font-size:15px;color:var(--muted);max-width:480px;margin:0 auto 24px}
+.retake-btn{padding:13px 36px;background:var(--gold);color:var(--ink);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;font-family:var(--serif-en);border-radius:4px;transition:all .2s}
+.retake-btn:hover{background:var(--gold-lt)}
+
+/* FOOTER */
+footer{background:var(--blue-deep);color:rgba(255,255,255,.5);text-align:center;padding:28px;font-size:12px;letter-spacing:1px}
+footer strong{color:var(--gold-lt)}
+
+@media(max-width:640px){
+  #content{padding:36px 14px}
+  .triad-box{grid-template-columns:1fr}
+  .q-card{padding:22px 16px}
+  .hero-triad{flex-direction:column;align-items:center}
+  .triad-item+.triad-item{border-left:1px solid rgba(212,168,67,.3);border-top:none}
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <span class="brand">Exodus · 출애굽기 · GEK20058</span>
+  <div style="display:flex;gap:6px">
+    <button class="lang-btn active" id="btn-en">EN</button>
+    <button class="lang-btn" id="btn-ko">한국어</button>
+  </div>
+</div>
+
+<section id="hero">
+  <div class="hero-bg">EXODUS</div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow" id="hero-eyebrow">GEK20058 · Understanding the Bible · 16-Week Survey</p>
+    <h1 class="hero-h1">EXO<span>DUS</span></h1>
+    <p class="hero-sub" id="hero-sub">"As God Is, So We Are" — The Triadic Relational Identity of God and Humanity</p>
+    <div class="hero-triad">
+      <div class="triad-item"><span class="t-label" id="tl-where">WHERE</span><div class="t-word" id="tw-where">어디에</div></div>
+      <div class="triad-item"><span class="t-label" id="tl-who">WHO</span><div class="t-word" id="tw-who">누구로</div></div>
+      <div class="triad-item"><span class="t-label" id="tl-what">WHAT</span><div class="t-word" id="tw-what">무엇을</div></div>
+    </div>
+    <button class="hero-btn" id="hero-start">Begin Study →</button>
+  </div>
+</section>
+
+<nav id="nav">
+  <ul>
+    <li><button class="nav-link active" data-section="part-a" id="nav-a">A · Canon</button></li>
+    <li><button class="nav-link" data-section="part-b" id="nav-b">B · Narrative</button></li>
+    <li><button class="nav-link" data-section="part-c" id="nav-c">C · Themes</button></li>
+    <li><button class="nav-link" data-section="part-d" id="nav-d">D · Manuscript</button></li>
+    <li><button class="nav-link" data-section="quiz" id="nav-q">✦ Quiz</button></li>
+  </ul>
+</nav>
+
+<div id="content">
+
+<!-- PART A -->
+<div id="part-a" class="section active">
+  <div class="part-header">
+    <span class="part-tag">PART A</span>
+    <h2 class="part-title">Exodus in the <em>Canon</em></h2>
+    <p class="part-sub" id="pa-sub">Context, Significance, and Literary Shape</p>
+  </div>
+
+  <h3 class="ch" id="a1-head">A.1 Exodus in the Old Testament Canon</h3>
+  <p id="a1-p1">Exodus is the second book of the Torah — the five books of Moses that form the foundation of the entire Hebrew Bible. It stands between Genesis and Leviticus, occupying the pivotal position: it is the book where a family becomes a nation, where God discloses the divine name for the first time, where the covenant between YHWH and Israel is formally constituted, and where God takes up residence among the people in the tabernacle. Everything before it is prologue; everything after it is commentary.</p>
+  <p id="a1-p2">The exodus event functions as the single most important theological reference point in the entire Old Testament. The prophets invoke it; the Psalms celebrate it; the New Testament reads the cross as the fulfillment of Passover; Revelation depicts the redeemed singing the song of Moses and the Lamb (Rev 15:3). The exodus is not one event among many. It is the grammar through which the entire biblical library talks about salvation.</p>
+
+  <h4 class="sh" id="a2-head">A.2 The Five Books of Moses</h4>
+  <table class="dt">
+    <thead><tr>
+      <th id="th-book">Book</th><th id="th-hebrew">Hebrew Title</th><th id="th-core">Core Movement</th>
+    </tr></thead>
+    <tbody id="torah-table"></tbody>
+  </table>
+
+  <h4 class="sh" id="a3-head">A.3 Canonical Echoes of the Exodus</h4>
+  <table class="dt">
+    <thead><tr>
+      <th>Text</th><th id="th-event">Event</th><th id="th-echo">How It Echoes Exodus</th>
+    </tr></thead>
+    <tbody id="echoes-table"></tbody>
+  </table>
+
+  <h4 class="sh" id="a4-head">A.4 The Literary Shape of Exodus</h4>
+  <div class="callout"><div class="callout-title" id="ca-spatial">SPATIAL STRUCTURE</div><p id="ca-spatial-p">The book is organized around locations more than chronology. Egypt = empire and de-naming. Wilderness = testing and provision. Sinai = encounter and covenant. Tabernacle = dwelling-with.</p></div>
+  <div class="callout gold"><div class="callout-title" id="ca-plague">THE THREE-PART PLAGUE STRUCTURE</div><p id="ca-plague-p">Plagues 1-3, 4-6, 7-9 form groups of three; plague 10 stands alone. Within each group, the first two come with warning; the third without. This creates relentless narrative momentum and a theological argument about hardened power.</p></div>
+  <div class="callout green"><div class="callout-title" id="ca-chiasm">CHIASTIC TABERNACLE ARCHITECTURE</div><p id="ca-chiasm-p">Instructions (chs 25-31) mirror construction (chs 35-40) across the golden calf rupture (chs 32-34). The covenant broken is precisely restored. Nothing is lost. Everything is recovered.</p></div>
+</div>
+
+<!-- PART B -->
+<div id="part-b" class="section">
+  <div class="part-header">
+    <span class="part-tag">PART B</span>
+    <h2 class="part-title">The <em>Narrative</em> of Exodus</h2>
+    <p class="part-sub" id="pb-sub">Section-by-Section Survey of All 40 Chapters</p>
+  </div>
+  <div id="narrative-cards"></div>
+</div>
+
+<!-- PART C -->
+<div id="part-c" class="section">
+  <div class="part-header">
+    <span class="part-tag">PART C</span>
+    <h2 class="part-title">Seven <em>Themes</em></h2>
+    <p class="part-sub" id="pc-sub">Theological Depth Readings</p>
+  </div>
+  <div id="theme-cards"></div>
+</div>
+
+<!-- PART D -->
+<div id="part-d" class="section">
+  <div class="part-header">
+    <span class="part-tag">PART D</span>
+    <h2 class="part-title">Lecture <em>Manuscript</em></h2>
+    <p class="part-sub" id="pd-sub">"As God Is, So We Are" — Full Formation Reading</p>
+  </div>
+
+  <div class="callout" id="pref-box">
+    <div class="callout-title" id="pref-title">PREFATORY NOTE</div>
+    <p id="pref-p">Before you read a single verse of Exodus, carry one question into the text like a lamp: "Where are you?" — Ayekah — God's question in Genesis 3:9. This is the governing question of the entire 16-week course. Exodus is the Old Testament's most comprehensive answer. God's WHERE defines God's WHO and reveals God's WHAT.</p>
+  </div>
+
+  <div class="triad-box">
+    <div class="tb-item tb-where"><div class="tb-label" id="tb-wh-l">WHERE · 어디에</div><div class="tb-word">위치</div><p class="tb-sub" id="tb-wh-s">"I have come down to Egypt"</p></div>
+    <div class="tb-item tb-who"><div class="tb-label" id="tb-wo-l">WHO · 누구로</div><div class="tb-word">정체성</div><p class="tb-sub">אֶהְיֶה אֲשֶׁר אֶהְיֶה</p></div>
+    <div class="tb-item tb-what"><div class="tb-label" id="tb-wa-l">WHAT · 무엇을</div><div class="tb-word">행동</div><p class="tb-sub" id="tb-wa-s">"To rescue and bring up"</p></div>
+  </div>
+
+  <div class="kv"><p class="kv-text" id="kv-text">"They will know that I am the LORD their God, who brought them out of Egypt so that I might dwell among them."</p><p class="kv-ref">Exodus 29:46 · 출애굽기 29:46</p></div>
+
+  <h3 class="ch" id="bush-head">The Burning Bush: Triadic Self-Disclosure (Exod 3)</h3>
+  <p id="bush-p1">Moses is eighty years old — by any measure, finished. But it is precisely into this ordinary afternoon of obscurity that the extraordinary enters. A bush burns but is not consumed. Moses turns aside to look. And this turning aside — this simple act of paying attention — is the hinge on which everything turns. "When the LORD saw that he had turned aside to see, God called to him from the bush" (3:4). Moses's attentiveness precedes the divine address. Formation begins with the discipline of noticing.</p>
+  <p id="bush-p2">God's self-disclosure is triadic and simultaneous. WHERE: "I have come down to rescue them." WHO: "I AM WHO I AM." WHAT: "To rescue them and bring them up." This is not a job assignment. It is the disclosure of who God is, where God is, and what God does — constituted as one integrated act.</p>
+
+  <div class="scholar"><div class="scholar-name">Walter Brueggemann</div><p class="scholar-works">Theology of the Old Testament (1997) · The Prophetic Imagination (1978)</p></div>
+  <p id="brueg-p">Brueggemann's great claim: the exodus establishes an irreversible theological grammar. YHWH is the God who hears the cry of the oppressed. God's WHERE is structurally at the margins — not accidentally, not temporarily, but as a matter of theological grammar. Any theology that locates God primarily with the powerful is false witness against the exodus.</p>
+
+  <div class="scholar"><div class="scholar-name">Terence Fretheim</div><p class="scholar-works">Exodus, Interpretation Series (1991) · The Suffering of God (1984)</p></div>
+  <p id="fret-p">Fretheim insists: "I have come down" (3:8) is not metaphorical. God genuinely chooses to be present in a particular way, at a particular place, among a particular people — and this choice is costly. It involves divine self-limitation, a willingness to be vulnerable and moved. The tabernacle is the supreme expression: God dwells in a portable tent, in the middle of a wandering people.</p>
+
+  <div class="scholar"><div class="scholar-name">Robert E. Coleman</div><p class="scholar-works">The Master Plan of Evangelism (1963) · The Master Plan of Discipleship (1998)</p></div>
+  <p id="cole-p">Coleman's eight principles — selection, association, consecration, impartation, demonstration, delegation, supervision, reproduction — map precisely onto Exodus. God selects Moses at the bush. God associates with Moses face-to-face (33:11). The goal: Exodus 19:6 — a kingdom of priests and a holy nation. Not one great leader, but an entire people capable of forming others.</p>
+
+  <h3 class="ch" id="ksuwt-head">Formation Pathway: KSUWT Arc</h3>
+  <div class="ksuwt" id="ksuwt-grid"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <div class="part-header">
+    <span class="part-tag">ASSESSMENT</span>
+    <h2 class="part-title">Knowledge <em>Quiz</em></h2>
+    <p class="part-sub" id="pq-sub">7 Questions · English &amp; Korean · Exodus Survey</p>
+  </div>
+  <div class="quiz-progress" id="quiz-progress"></div>
+  <div id="quiz-cards"></div>
+  <div id="quiz-result">
+    <div class="score-ring" id="score-ring">—</div>
+    <h3 class="res-title" id="res-title">Quiz Complete!</h3>
+    <p class="res-ko" id="res-ko"></p>
+    <p class="res-msg" id="res-msg"></p>
+    <button class="retake-btn" id="retake-btn">Retake Quiz</button>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<footer>
+  <strong>EXODUS — As God Is, So We Are · 출애굽기 — 하나님이 그러하시듯, 우리도 그러하다</strong><br>
+  GEK20058: Understanding the Bible · Handong Global University · MetaArchitect Formation Framework v4.0
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ── LANGUAGE ── */
+var lang = "en";
+
+var TX = {
+  "hero-eyebrow": {en:"GEK20058 · Understanding the Bible · 16-Week Survey", ko:"GEK20058 · 성경 이해 · 16주 강좌"},
+  "hero-sub": {en:'"As God Is, So We Are" — The Triadic Relational Identity of God and Humanity', ko:'"하나님이 그러하시듯, 우리도 그러하다" — 하나님과 인류의 삼중 관계적 정체성'},
+  "tl-where":{en:"WHERE",ko:"어디에"},"tw-where":{en:"어디에",ko:"어디에"},
+  "tl-who":{en:"WHO",ko:"누구로"},"tw-who":{en:"누구로",ko:"누구로"},
+  "tl-what":{en:"WHAT",ko:"무엇을"},"tw-what":{en:"무엇을",ko:"무엇을"},
+  "hero-start":{en:"Begin Study →",ko:"학습 시작 →"},
+  "nav-a":{en:"A · Canon",ko:"A · 정경"},
+  "nav-b":{en:"B · Narrative",ko:"B · 이야기"},
+  "nav-c":{en:"C · Themes",ko:"C · 주제"},
+  "nav-d":{en:"D · Manuscript",ko:"D · 강의 원고"},
+  "nav-q":{en:"✦ Quiz",ko:"✦ 퀴즈"},
+  "pa-sub":{en:"Context, Significance, and Literary Shape",ko:"문맥, 중요성, 그리고 문학적 형태"},
+  "a1-head":{en:"A.1 Exodus in the Old Testament Canon",ko:"A.1 구약 정경 안의 출애굽기"},
+  "a1-p1":{en:"Exodus is the second book of the Torah — the five books of Moses that form the foundation of the entire Hebrew Bible. It stands between Genesis and Leviticus, occupying the pivotal position: it is the book where a family becomes a nation, where God discloses the divine name for the first time, where the covenant between YHWH and Israel is formally constituted, and where God takes up residence among the people in the tabernacle. Everything before it is prologue; everything after it is commentary.",ko:"출애굽기는 토라의 두 번째 책으로, 히브리 성경 전체의 기초를 이루는 모세오경 중 하나입니다. 창세기와 레위기 사이에 위치하며 중추적인 위치를 차지합니다. 이 책에서 한 가족이 나라가 되고, 하나님이 처음으로 신성한 이름을 계시하며, 야훼와 이스라엘 사이의 언약이 공식적으로 체결되고, 하나님이 성막에서 백성들 가운데 거하십니다. 이 책 이전의 모든 것은 서론이고, 이후의 모든 것은 주석입니다."},
+  "a1-p2":{en:"The exodus event functions as the single most important theological reference point in the entire Old Testament. The prophets invoke it; the Psalms celebrate it; the New Testament reads the cross as the fulfillment of Passover; Revelation depicts the redeemed singing the song of Moses and the Lamb (Rev 15:3). The exodus is not one event among many. It is the grammar through which the entire biblical library talks about salvation.",ko:"출애굽 사건은 구약 전체에서 가장 중요한 신학적 준거점 역할을 합니다. 예언자들은 이를 인용하고, 시편은 이를 찬양하며, 신약은 십자가를 유월절의 성취로 읽고, 요한계시록은 구원받은 자들이 모세의 노래와 어린양의 노래를 부르는 것으로 묘사합니다. 출애굽은 여러 사건 중 하나가 아닙니다. 그것은 성경 전체가 구원에 대해 이야기하는 문법입니다."},
+  "th-book":{en:"Book",ko:"책"},"th-hebrew":{en:"Hebrew Title",ko:"히브리어 제목"},"th-core":{en:"Core Movement",ko:"핵심 주제"},
+  "a2-head":{en:"A.2 The Five Books of Moses",ko:"A.2 모세오경"},
+  "th-event":{en:"Event",ko:"사건"},"th-echo":{en:"How It Echoes Exodus",ko:"출애굽의 메아리"},
+  "a3-head":{en:"A.3 Canonical Echoes of the Exodus",ko:"A.3 출애굽의 정경적 메아리"},
+  "a4-head":{en:"A.4 The Literary Shape of Exodus",ko:"A.4 출애굽기의 문학적 형태"},
+  "ca-spatial":{en:"SPATIAL STRUCTURE",ko:"공간적 구조"},
+  "ca-spatial-p":{en:"The book is organized around locations more than chronology. Egypt = empire and de-naming. Wilderness = testing and provision. Sinai = encounter and covenant. Tabernacle = dwelling-with.",ko:"이 책은 연대기보다 장소를 중심으로 구성됩니다. 이집트 = 제국과 이름 지움. 광야 = 시험과 공급. 시나이 = 만남과 언약. 성막 = 함께 거함."},
+  "ca-plague":{en:"THE THREE-PART PLAGUE STRUCTURE",ko:"열 재앙의 삼중 구조"},
+  "ca-plague-p":{en:"Plagues 1-3, 4-6, 7-9 form groups of three; plague 10 stands alone. Within each group, the first two come with warning; the third without. This creates relentless narrative momentum and a theological argument about hardened power.",ko:"재앙 1-3, 4-6, 7-9이 세 그룹을 이루고, 10번째 재앙은 단독으로 서 있습니다. 각 그룹에서 처음 두 재앙은 경고와 함께, 세 번째는 경고 없이 옵니다."},
+  "ca-chiasm":{en:"CHIASTIC TABERNACLE ARCHITECTURE",ko:"성막의 교차적 구조"},
+  "ca-chiasm-p":{en:"Instructions (chs 25-31) mirror construction (chs 35-40) across the golden calf rupture (chs 32-34). The covenant broken is precisely restored. Nothing is lost. Everything is recovered.",ko:"성막 지시(25-31장)와 건축(35-40장)은 금송아지 파열(32-34장)을 중심으로 서로를 반영합니다. 깨진 언약은 정확하게 회복됩니다. 잃어버린 것이 없습니다."},
+  "pb-sub":{en:"Section-by-Section Survey of All 40 Chapters",ko:"전 40장의 단락별 조사"},
+  "pc-sub":{en:"Theological Depth Readings",ko:"신학적 심층 독해"},
+  "pd-sub":{en:'"As God Is, So We Are" — Full Formation Reading',ko:'"하나님이 그러하시듯, 우리도 그러하다" — 완전한 형성 독해'},
+  "pref-title":{en:"PREFATORY NOTE",ko:"서문"},
+  "pref-p":{en:'Before you read a single verse of Exodus, carry one question into the text like a lamp: "Where are you?" — Ayekah — God\'s question in Genesis 3:9. This is the governing question of the entire 16-week course. Exodus is the Old Testament\'s most comprehensive answer. God\'s WHERE defines God\'s WHO and reveals God\'s WHAT.',ko:"출애굽기의 한 구절을 읽기 전에, 등불처럼 이 질문을 텍스트 안으로 가져가십시오: '당신은 어디에 있습니까?' — 아이에카 — 창세기 3:9에서 하나님이 하신 질문. 이것이 16주 강좌 전체를 이끄는 질문입니다. 출애굽기는 구약성경의 가장 포괄적인 답변입니다. 하나님의 WHERE가 하나님의 WHO를 규정하고 하나님의 WHAT을 드러냅니다."},
+  "tb-wh-l":{en:"WHERE · 어디에",ko:"WHERE · 어디에"},
+  "tb-wh-s":{en:'"I have come down to Egypt"',ko:'"내가 내려와서 이집트에"'},
+  "tb-wo-l":{en:"WHO · 누구로",ko:"WHO · 누구로"},
+  "tb-wa-l":{en:"WHAT · 무엇을",ko:"WHAT · 무엇을"},
+  "tb-wa-s":{en:'"To rescue and bring up"',ko:'"구출하고 이끌어 내기 위해"'},
+  "kv-text":{en:'"They will know that I am the LORD their God, who brought them out of Egypt so that I might dwell among them."',ko:'"그들은 내가 그들 가운데 거하려고 그들을 이집트에서 인도하여 낸 그들의 하나님 야훼인 줄 알리라."'},
+  "bush-head":{en:"The Burning Bush: Triadic Self-Disclosure (Exod 3)",ko:"불타는 가시덤불: 삼중 자기 계시 (출 3장)"},
+  "bush-p1":{en:"Moses is eighty years old — by any measure, finished. But it is precisely into this ordinary afternoon of obscurity that the extraordinary enters. A bush burns but is not consumed. Moses turns aside to look. And this turning aside — this simple act of paying attention — is the hinge on which everything turns. \"When the LORD saw that he had turned aside to see, God called to him from the bush\" (3:4). Moses's attentiveness precedes the divine address. Formation begins with the discipline of noticing.",ko:"모세는 여든 살입니다 — 어떤 기준으로 보아도 끝난 것처럼 보입니다. 그러나 바로 이 평범한 오후의 무명 속으로 비범한 것이 들어옵니다. 가시덤불이 불타지만 타지 않습니다. 모세가 돌이켜서 보러 옵니다. 이 돌이킴이 모든 것이 돌아가는 경첩입니다. '야훼께서 그가 보려고 돌이켜 오는 것을 보신지라 하나님이 떨기나무 가운데서 그를 불러'(3:4). 모세의 주의 깊음이 신성한 말씀보다 앞섭니다."},
+  "bush-p2":{en:"God's self-disclosure is triadic and simultaneous. WHERE: \"I have come down to rescue them.\" WHO: \"I AM WHO I AM.\" WHAT: \"To rescue them and bring them up.\" This is not a job assignment. It is the disclosure of who God is, where God is, and what God does — constituted as one integrated act.",ko:"하나님의 자기 계시는 삼중적이며 동시적입니다. WHERE: '내가 내려와서 그들을 구출하고.' WHO: '나는 스스로 있는 자이니라.' WHAT: '그들을 구출하여 이끌어 내고자.' 이것은 업무 지시가 아닙니다. 하나님이 누구이시고, 어디 계시며, 무엇을 하시는지의 계시입니다."},
+  "brueg-p":{en:"Brueggemann's great claim: the exodus establishes an irreversible theological grammar. YHWH is the God who hears the cry of the oppressed. God's WHERE is structurally at the margins — not accidentally, not temporarily, but as a matter of theological grammar. Any theology that locates God primarily with the powerful is false witness against the exodus.",ko:"브루그만의 핵심 주장: 출애굽은 돌이킬 수 없는 신학적 문법을 확립합니다. 야훼는 억압받는 자들의 부르짖음을 듣는 하나님이십니다. 하나님의 WHERE는 구조적으로 주변부에 있습니다. 하나님을 주로 권세 있는 자들과 함께 위치시키는 신학은 출애굽에 대한 거짓 증언입니다."},
+  "fret-p":{en:"Fretheim insists: \"I have come down\" (3:8) is not metaphorical. God genuinely chooses to be present in a particular way, at a particular place, among a particular people — and this choice is costly. It involves divine self-limitation, a willingness to be vulnerable and moved. The tabernacle is the supreme expression: God dwells in a portable tent, in the middle of a wandering people.",ko:"프레트하임은 강조합니다: '내가 내려와서'(3:8)는 은유가 아닙니다. 하나님은 특정한 방식으로, 특정한 장소에서, 특정한 백성들 가운데 진정으로 현존하기를 선택하십니다 — 이 선택은 값비쌉니다. 그것은 신성한 자기제한, 연약해지고 움직여질 의지를 포함합니다. 성막은 최고의 표현입니다."},
+  "cole-p":{en:"Coleman's eight principles — selection, association, consecration, impartation, demonstration, delegation, supervision, reproduction — map precisely onto Exodus. God selects Moses at the bush. God associates with Moses face-to-face (33:11). The goal: Exodus 19:6 — a kingdom of priests and a holy nation. Not one great leader, but an entire people capable of forming others.",ko:"콜만의 여덟 원리들 — 선택, 교제, 헌신, 전수, 시범, 위임, 감독, 재생산 — 은 출애굽기와 정확하게 맞아떨어집니다. 하나님은 가시덤불에서 모세를 선택하시고, 얼굴과 얼굴을 맞대고 교제하십니다(33:11). 목표: 제사장 나라와 거룩한 백성."},
+  "ksuwt-head":{en:"Formation Pathway: KSUWT Arc",ko:"형성 경로: KSUWT 호"},
+  "pq-sub":{en:"7 Questions · English & Korean · Exodus Survey",ko:"7문항 · 영어 & 한국어 · 출애굽기 개요"},
+  "res-title":{en:"Quiz Complete!",ko:"퀴즈 완료!"},
+  "retake-btn":{en:"Retake Quiz",ko:"다시 풀기"}
+};
+
+function applyLang() {
+  document.body.classList.toggle("ko", lang==="ko");
+  Object.keys(TX).forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.textContent = TX[id][lang] || TX[id].en;
+  });
+  // Rebuild dynamic content with new lang
+  buildTorahTable();
+  buildEchoesTable();
+  buildKsuwt();
+  buildNarrativeCards();
+  buildThemeCards();
+  refreshQuizLang();
+}
+
+/* ── NAV ── */
+function showSection(id) {
+  document.querySelectorAll(".section").forEach(function(s){s.classList.remove("active")});
+  document.querySelectorAll(".nav-link").forEach(function(a){a.classList.remove("active")});
+  var sec = document.getElementById(id);
+  if(sec) sec.classList.add("active");
+  var navEl = document.querySelector("[data-section='" + id + "']");
+  if(navEl) navEl.classList.add("active");
+  window.scrollTo({top: document.getElementById("nav").offsetTop - 8, behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav-link").forEach(function(btn){
+  btn.addEventListener("click", function(){ showSection(this.getAttribute("data-section")); });
+});
+document.getElementById("hero-start").addEventListener("click", function(){ showSection("part-a"); });
+document.getElementById("btn-en").addEventListener("click", function(){
+  lang="en";
+  document.getElementById("btn-en").classList.add("active");
+  document.getElementById("btn-ko").classList.remove("active");
+  applyLang();
+});
+document.getElementById("btn-ko").addEventListener("click", function(){
+  lang="ko";
+  document.getElementById("btn-ko").classList.add("active");
+  document.getElementById("btn-en").classList.remove("active");
+  applyLang();
+});
+
+/* ── TORAH TABLE ── */
+var TORAH = [
+  {en:["Genesis","בְּרֵאשִׁית — In the beginning","Origins: creation, fall, patriarchs. The WHY of Israel's existence."],ko:["창세기","בְּרֵאשִׁית — 태초에","기원: 창조, 타락, 족장들. 이스라엘 존재의 이유."]},
+  {en:["Exodus","שְׁמוֹת — Names","Liberation and formation: enslaved family becomes a covenant nation. The HOW of identity."],ko:["출애굽기","שְׁמוֹת — 이름들","해방과 형성: 노예 가족이 언약의 나라가 됨. 정체성의 HOW."]},
+  {en:["Leviticus","וַיִּקְרָא — And he called","Holiness code: how the covenant people approach and live before God."],ko:["레위기","וַיִּקְרָא — 그가 부르시니","거룩법: 언약 백성이 하나님 앞에서 어떻게 나아가고 살아가는가."]},
+  {en:["Numbers","בְּמִדְבַּר — In the wilderness","Wilderness wandering: testing, failure, and continued guidance."],ko:["민수기","בְּמִדְבַּר — 광야에서","광야 방랑: 시험, 실패, 그리고 계속되는 인도."]},
+  {en:["Deuteronomy","דְּבָרִים — Words","Covenant renewal on the plains of Moab before land entry."],ko:["신명기","דְּבָרִים — 말씀들","가나안 입성 전 모압 평지에서의 언약 갱신."]}
+];
+function buildTorahTable() {
+  var tb = document.getElementById("torah-table");
+  if(!tb) return;
+  tb.innerHTML = TORAH.map(function(r){
+    var d = r[lang]||r.en;
+    return "<tr><td>"+d[0]+"</td><td>"+d[1]+"</td><td>"+d[2]+"</td></tr>";
+  }).join("");
+}
+
+/* ── ECHOES TABLE ── */
+var ECHOES = [
+  {ref:"Isa 40-55",en:["New Exodus from Babylon","\"A way in the wilderness\" — God leads the exiles home through the desert as he led Israel from Egypt."],ko:["바벨론에서의 새 출애굽","\"광야에 길을\" — 하나님이 이스라엘을 이집트에서 인도하셨듯 포로들을 사막을 통해 귀향시키심."]},
+  {ref:"Hos 11:1",en:["\"Out of Egypt I called my son\"","Israel's sonship defined by the exodus; Matthew applies this to Jesus (2:15)."],ko:["\"애굽에서 내 아들을 불렀노라\"","이스라엘의 아들됨은 출애굽으로 정의됨; 마태복음은 이를 예수님께 적용(2:15)."]},
+  {ref:"Luke 9:31",en:["The Transfiguration: Jesus' Exodus","Moses and Elijah discuss the departure Jesus is to accomplish in Jerusalem."],ko:["변화산: 예수님의 출애굽","모세와 엘리야가 예수님이 예루살렘에서 이루실 떠남에 대해 논의함."]},
+  {ref:"1 Cor 5:7",en:["\"Christ our Passover lamb\"","Paul reads the cross through the Passover: the lamb has been sacrificed; liberation has begun."],ko:["\"우리의 유월절 양 그리스도\"","바울은 십자가를 유월절을 통해 해석함: 어린양이 희생되심."]},
+  {ref:"John 1:14",en:["\"The Word tabernacled among us\"","Greek skenoo directly echoes the tabernacle. Incarnation = Exod 29:46 fulfilled."],ko:["\"말씀이 우리 가운데 장막을 치셨다\"","그리스어 skenoo는 성막을 직접 반영함. 성육신 = 출 29:46의 성취."]},
+  {ref:"Rev 15:3",en:["\"The song of Moses and the Lamb\"","The redeemed sing the exodus song in the new creation. Canon-wide closure."],ko:["\"모세의 노래와 어린양의 노래\"","구원받은 자들이 새 창조에서 출애굽 노래를 부름. 정경 전체의 완결."]}
+];
+function buildEchoesTable() {
+  var tb = document.getElementById("echoes-table");
+  if(!tb) return;
+  tb.innerHTML = ECHOES.map(function(r){
+    var d = r[lang]||r.en;
+    return "<tr><td>"+r.ref+"</td><td>"+d[0]+"</td><td>"+d[1]+"</td></tr>";
+  }).join("");
+}
+
+/* ── KSUWT ── */
+var KSUWT = [
+  {letter:"K",en:["Knowledge · 지식","Narrate the major events, characters, and structure of Exodus. Identify Brueggemann, Fretheim, and Coleman and their primary contributions."],ko:["Knowledge · 지식","출애굽기의 주요 사건들, 인물들, 구조를 서술하십시오. 브루그만, 프레트하임, 콜만과 그들의 주요 기여를 확인하십시오."]},
+  {letter:"S",en:["Study · 연구","Apply the WHERE-WHO-WHAT triad to Exodus 3:7-14, 19:5-6, 29:46, and 33:11. Use each scholar's lens on at least one passage."],ko:["Study · 연구","WHERE-WHO-WHAT 삼중 틀을 출 3:7-14, 19:5-6, 29:46, 33:11에 적용하십시오. 각 학자의 렌즈를 최소 하나의 구절에 사용하십시오."]},
+  {letter:"U",en:["Understanding · 이해","Explain how the tabernacle, plagues, wilderness formation, and covenant form a unified theological argument about God's nature and humanity's vocation."],ko:["Understanding · 이해","성막, 재앙들, 광야 형성, 언약이 어떻게 하나님의 본성과 인류의 소명에 대한 통일된 신학적 논증을 형성하는지 설명하십시오."]},
+  {letter:"W",en:["Wisdom · 지혜","Reflect on where your community is in the Exodus arc: Egypt, at the sea, in the wilderness, or at Sinai? What does that diagnosis imply for formation practices?"],ko:["Wisdom · 지혜","당신의 공동체가 출애굽기 호에서 어디에 있는지 성찰하십시오: 이집트, 바다, 광야, 시나이? 그 진단이 형성 실천에 어떤 의미를 지니는가?"]},
+  {letter:"T",en:["Transformative Action · 변혁적 행동","Identify one WHERE in your current context where God's triadic character calls you. Design one concrete act of priestly presence-bearing this week."],ko:["Transformative Action · 변혁적 행동","하나님의 삼중 성품이 당신을 부르는 현재 맥락에서 하나의 WHERE를 확인하십시오. 이번 주에 제사장적 현존을 나타내는 구체적인 행동 하나를 설계하십시오."]}
+];
+function buildKsuwt() {
+  var g = document.getElementById("ksuwt-grid");
+  if(!g) return;
+  g.innerHTML = KSUWT.map(function(k){
+    var d = k[lang]||k.en;
+    return '<div class="k-item"><div class="k-letter">'+k.letter+'</div><div class="k-body"><div class="k-title">'+d[0]+'</div><p>'+d[1]+'</p></div></div>';
+  }).join("");
+}
+
+/* ── NARRATIVE CARDS ── */
+var NARRATIVE = [
+  {tagEn:"Chs 1-2",tagKo:"1-2장",titleEn:"The Problem: Empire and the Cry",titleKo:"문제: 제국과 부르짖음",
+   en:"<p>Exodus opens with a list of names — and then proceeds to tell the story of a world that tries to erase them. Pharaoh's response to Israel's multiplication is the response of empire everywhere: subordination, extraction, and elimination. He commands the Hebrew midwives Shiphrah and Puah to kill every Hebrew boy at birth. This is the first act of genocide in the biblical narrative, and the midwives' resistance — fearing God more than Pharaoh — is the first act of civil disobedience.</p><p>Moses is born into a world where his existence is a capital offense. His mother Jochebed places him in an ark — the same Hebrew word as Noah's ark — and entrusts him to the Nile. Pharaoh's daughter rescues and names him. The first act of liberation in Exodus is performed not by a prophet or priest or warrior, but by an Egyptian princess defying her father's decree.</p><p>Exodus 2:23-25 changes everything: \"God heard their groaning and he remembered his covenant... So God looked on the Israelites and was concerned about them.\" Four verbs — heard, remembered, looked, was concerned — announce that the silence is over.</p>",
+   ko:"<p>출애굽기는 이름들의 목록으로 시작하여, 그 이름들을 지우려는 세상의 이야기를 전합니다. 이스라엘의 번성에 대한 파라오의 반응은 어디서나 제국의 반응입니다: 종속, 착취, 그리고 제거. 그는 히브리 산파 십브라와 부아에게 히브리 남자아이를 모두 죽이라고 명령합니다. 이것은 성경 이야기에서 첫 번째 집단학살 행위이며, 산파들의 저항은 첫 번째 시민 불복종 행위입니다.</p><p>모세는 그의 존재 자체가 사형에 해당하는 세상에 태어났습니다. 그의 어머니 요게벳은 그를 방주에 놓고 나일강에 맡깁니다. 파라오의 딸이 그를 구하고 이름을 짓습니다. 출애굽기에서 해방의 첫 번째 행위는 아버지의 명령에 불복한 이집트 공주에 의해 수행됩니다.</p><p>출애굽기 2:23-25은 모든 것을 바꿉니다: \"하나님이 그들의 고통 소리를 들으시고 그의 언약을 기억하사... 이스라엘 자손을 돌보셨더라.\" 네 동사들 — 들으셨고, 기억하셨고, 보셨고, 돌보셨더라 — 가 침묵이 끝났음을 알립니다.</p>"},
+  {tagEn:"Chs 3-6",tagKo:"3-6장",titleEn:"The Encounter: God Speaks at the Bush",titleKo:"만남: 하나님이 가시덤불에서 말씀하시다",
+   en:"<p>Moses is eighty years old when God speaks from a burning bush. Moses's attentiveness — \"when the LORD saw that he had turned aside to see, God called to him\" (3:4) — precedes the divine address. Formation begins with noticing.</p><p>God's self-disclosure is triadic: WHERE (\"I have come down to rescue them\"), WHO (\"I AM WHO I AM\"), WHAT (\"to rescue them and bring them up\"). This is not a job assignment. It is the disclosure of who God is, where God is, and what God does — constituted as one integrated act.</p><p>Moses responds with five objections. God answers each with patience. The fivefold covenant formula of chapter 6 drives toward liberation: \"I will bring you out... I will free you... I will redeem you... I will take you as my own people... I will be your God.\" Five times, \"I will.\"</p>",
+   ko:"<p>하나님이 불타는 가시덤불에서 말씀하실 때 모세는 여든 살입니다. 모세의 주의 깊음 — '야훼께서 그가 보려고 돌이켜 오는 것을 보신지라 하나님이 그를 불러'(3:4) — 신성한 말씀보다 앞섭니다. 형성은 알아차림으로 시작됩니다.</p><p>하나님의 자기 계시는 삼중적입니다: WHERE ('내가 내려와서 그들을 구출하고'), WHO ('나는 스스로 있는 자이니라'), WHAT ('그들을 구출하여 이끌어 내고자'). 이것은 업무 지시가 아닙니다. 하나님이 누구이시고, 어디 계시며, 무엇을 하시는지의 계시입니다.</p><p>모세는 다섯 가지 이의를 제기합니다. 하나님은 각각에 인내로 답하십니다. 6장의 다섯 겹 언약 공식: \"내가 너희를 인도하여 내고... 해방시키고... 속량하고... 나의 백성으로 삼고... 나는 너희의 하나님이 되리라.\"</p>"},
+  {tagEn:"Chs 7-12",tagKo:"7-12장",titleEn:"The Confrontation: The Ten Plagues",titleKo:"대결: 열 가지 재앙",
+   en:"<p>The ten plagues are a structured theological argument, not a random sequence of disasters. They follow a three-group pattern (1-3, 4-6, 7-9, then plague 10 alone). Each plague targets a dimension of Egypt's imperial religious order: the Nile (Hapi, Osiris), frogs (Heqet), the sun (Ra), livestock (Hathor, Apis), darkness — a direct assault on Ra himself.</p><p>Fretheim reads the plagues as de-creation: Pharaoh's refusal to release those who bear God's image introduces moral disorder into the cosmos that spreads outward. The plagues are not arbitrary divine violence — they are the natural consequences of a civilization organized against the grain of the created order.</p><p>The Passover (ch 12) is simultaneously event and institution. \"When I see the blood, I will pass over you\" (12:13). The ritual is designed for trans-generational transmission: \"When your children ask you, 'What does this ceremony mean?' you shall tell them...\" (12:26). Paul: \"Christ, our Passover lamb, has been sacrificed\" (1 Cor 5:7).</p>",
+   ko:"<p>열 가지 재앙은 구조적인 신학적 논증이지 임의적인 재난의 연속이 아닙니다. 그것들은 삼중 패턴을 따릅니다(1-3, 4-6, 7-9, 그리고 10번째 재앙만 홀로). 각 재앙은 이집트 제국적 종교 질서의 한 측면을 겨냥합니다.</p><p>프레트하임은 재앙들을 역창조로 읽습니다: 파라오의 거부는 우주에 도덕적 무질서를 도입합니다. 재앙들은 임의적인 신성한 폭력이 아닙니다 — 창조된 질서의 결에 반하여 조직된 문명의 자연적 결과입니다.</p><p>유월절(12장)은 동시에 사건이자 제도입니다. \"내가 피를 볼 때에 너희를 넘어가리니\"(12:13). 의식은 세대 간 전수를 위해 설계되었습니다. 바울: \"우리의 유월절 양 그리스도께서 희생되셨느니라\"(고전 5:7).</p>"},
+  {tagEn:"Chs 13-18",tagKo:"13-18장",titleEn:"Liberation: Sea, Song, and Wilderness",titleKo:"해방: 바다, 노래, 그리고 광야",
+   en:"<p>Israel leaves Egypt carrying their unleavened bread and the bones of Joseph — even in liberation, they carry their whole past. God leads them by pillar of cloud and fire. The route God chooses is not the shortest. God reasons: \"If they face war, they might change their minds and return to Egypt\" (13:17). Formation requires the indirect way.</p><p>At the sea, Israel panics. Moses responds: \"Do not be afraid. Stand firm... The LORD will fight for you; you need only to be still\" (14:13-14). Then God: \"Why are you crying out? Tell the Israelites to move on\" (14:15). There is a moment for prayer. This is not it.</p><p>The Song of Moses erupts from the far shore (15:1-18). Miriam takes up a tambourine and leads the women in dance. Three days later they are thirsty. Marah, manna, water from rock — the wilderness formation curriculum begins. Jethro visits and offers the most practical wisdom in the book: you will wear yourself out. Delegate.</p>",
+   ko:"<p>이스라엘은 밤에 이집트를 떠나며, 누룩 없는 빵과 요셉의 뼈를 가지고 갑니다. 하나님은 낮에는 구름 기둥으로, 밤에는 불 기둥으로 그들을 인도하십니다. 하나님이 선택하신 경로는 가장 짧은 길이 아닙니다. 형성은 간접적인 길을 요구합니다.</p><p>바다에서 이스라엘은 공황 상태가 됩니다. 모세의 응답: \"두려워하지 말고 가만히 서서... 야훼께서 너희를 위하여 싸우시리니\"(14:13-14). 그러자 하나님이: \"어찌하여 내게 부르짖느냐? 앞으로 나아가게 하라\"(14:15).</p><p>모세의 노래가 터져나옵니다(15:1-18). 미리암이 소고를 들고 여자들을 춤으로 이끕니다. 사흘 후 그들은 목이 마릅니다. 마라, 만나, 반석에서 나온 물 — 광야 형성 교육과정이 시작됩니다. 이드로: 당신은 지칩니다. 위임하십시오.</p>"},
+  {tagEn:"Chs 19-24",tagKo:"19-24장",titleEn:"The Covenant: Grace Before Law",titleKo:"언약: 율법 이전의 은혜",
+   en:"<p>Israel arrives at Sinai. God's speech in 19:3-6 is the theological summit of the entire book: \"You yourselves have seen what I did to Egypt, and how I carried you on eagles' wings... You will be for me a kingdom of priests and a holy nation.\"</p><p>The Ten Commandments begin with a declaration, not a command: \"I am the LORD your God, who brought you out of Egypt, out of the land of slavery\" (20:2). God rescues first. Then God speaks. The law is not the condition of the covenant. It is the shape of the life that liberation makes possible. WHO precedes WHAT.</p><p>The covenant is sealed in chapter 24 with blood. Then, astonishingly: Moses, Aaron, Nadab, Abihu, and the seventy elders go up the mountain. They see God. They eat and drink. \"God did not raise his hand against these leaders of the Israelites; they saw God, and they ate and drank\" (24:11).</p>",
+   ko:"<p>이스라엘이 시나이에 도착합니다. 19:3-6의 하나님의 말씀: \"내가 이집트 사람에게 어떻게 행하였음과 내가 어떻게 독수리 날개로 너희를 업어 내게로 인도하였음을 너희가 보았느니라... 너희가 내게 대하여 제사장 나라가 되며 거룩한 백성이 되리라.\"</p><p>십계명은 명령이 아니라 선언으로 시작됩니다: \"나는 너를 이집트 땅에서 인도하여 낸 네 하나님 야훼니라\"(20:2). 하나님이 먼저 구원하십니다. 율법은 언약의 조건이 아닙니다. 그것은 해방이 가능하게 한 삶의 형태입니다.</p><p>언약은 24장에서 피로 봉인됩니다. 모세, 아론, 나답, 아비후, 그리고 일흔 장로가 산으로 올라갑니다. 그들이 하나님을 봅니다. \"하나님이 이스라엘 자손들의 귀인들에게 손을 대지 아니하셨고 그들은 하나님을 보고 먹고 마셨더라\"(24:11).</p>"},
+  {tagEn:"Chs 32-34",tagKo:"32-34장",titleEn:"Rupture and Repair: The Golden Calf",titleKo:"파열과 수복: 금송아지",
+   en:"<p>The golden calf episode maps precisely onto the WHERE-WHO-WHAT triad. Aaron announces: \"These are your gods, Israel, who brought you up out of Egypt\" (32:4). WHERE: the calf is fixed, immobile, controllable — Israel trades the mobile, uncontrollable presence of the living God for a manageable substitute. WHO: Israel defines God rather than being defined by God. WHAT: \"sitting down to eat and drink and getting up to indulge in revelry\" instead of priestly mediation.</p><p>Moses intercedes: \"But if not, blot me out of the book you have written\" (32:32). Then God proclaims the divine character: \"Compassionate and gracious God, slow to anger, abounding in love and faithfulness\" (34:6-7). The fullest WHO disclosure in the entire OT. The covenant is renewed. The tabernacle is built. Nothing is lost.</p>",
+   ko:"<p>금송아지 사건은 WHERE-WHO-WHAT 삼중 틀에 정확하게 맞아떨어집니다. WHERE: 송아지는 고정되고, 관리 가능합니다 — 이스라엘은 살아계신 하나님의 통제할 수 없는 현존을 대체물과 바꿉니다. WHO: 이스라엘이 하나님에 의해 정의되는 대신 하나님을 정의합니다. WHAT: 제사장적 중재 대신, 자기탐닉적인 축제.</p><p>모세가 중재합니다: \"그렇지 아니하시오면 당신이 기록하신 책에서 내 이름을 지워 버려 주옵소서\"(32:32). 그러자 하나님이 신성한 성품을 선언하십니다: \"자비롭고 은혜롭고 노하기를 더디하고 인자와 진실이 많은 하나님이니라\"(34:6-7). 언약이 갱신됩니다. 성막이 지어집니다. 잃어버린 것이 없습니다.</p>"},
+  {tagEn:"Chs 25-31 & 35-40",tagKo:"25-31장, 35-40장",titleEn:"The Tabernacle: God's Chosen Proximity",titleKo:"성막: 하나님의 선택된 근접성",
+   en:"<p>Sixteen chapters are devoted to the tabernacle — the most commonly skipped portion of Exodus. Exodus 25:8 states the design principle: \"Have them make a sanctuary for me, and I will dwell among them.\" Not in it. Among them.</p><p>Fretheim: the tabernacle is a tent, not a temple. A tent is portable. God's WHERE is not fixed to any territory, empire, or political arrangement. God's address is with the people — wherever they go, the tabernacle goes, and God goes.</p><p>Bezalel son of Uri is the first person in Scripture described as filled with the Spirit of God — and the context is craftsmanship: \"skill, ability, and knowledge in all kinds of crafts\" (31:3). The book ends with the glory filling the tabernacle so completely that Moses cannot enter. The cloud lifts. Israel follows.</p>",
+   ko:"<p>열여섯 장이 성막에 헌정되어 있습니다. 출애굽기 25:8이 설계 원칙을 명시합니다: \"내가 그들 가운데 거할 성소를 그들이 나를 위하여 짓되.\" 그 안에가 아니라. 그들 가운데.</p><p>프레트하임: 성막은 신전이 아니라 천막입니다. 하나님의 WHERE는 어떤 영토, 제국, 정치적 배열에도 고정되어 있지 않습니다. 하나님의 주소는 백성과 함께입니다.</p><p>브살렐은 성경에서 하나님의 영으로 충만하다고 묘사된 첫 번째 사람입니다 — 맥락은 장인 기술입니다(31:3). 책은 모세가 들어갈 수 없을 만큼 성막을 가득 채우는 영광으로 끝납니다. 구름이 올라갑니다. 이스라엘이 따릅니다.</p>"}
+];
+
+function buildNarrativeCards() {
+  var c = document.getElementById("narrative-cards");
+  if(!c) return;
+  c.innerHTML = "";
+  NARRATIVE.forEach(function(item, i){
+    var div = document.createElement("div");
+    div.className = "acc";
+    div.id = "nacc-" + i;
+    var tag = lang==="ko" ? item.tagKo : item.tagEn;
+    var title = lang==="ko" ? item.titleKo : item.titleEn;
+    var body = lang==="ko" ? item.ko : item.en;
+    div.innerHTML = '<button class="acc-head" aria-expanded="false"><span class="acc-tag">'+tag+'</span><span class="acc-title">'+title+'</span><span class="acc-arrow">&#9660;</span></button><div class="acc-body" style="display:none">'+body+'</div>';
+    div.querySelector(".acc-head").addEventListener("click", function(){
+      div.classList.toggle("open");
+      var body = div.querySelector(".acc-body");
+      body.style.display = div.classList.contains("open") ? "block" : "none";
+    });
+    c.appendChild(div);
+  });
+}
+
+/* ── THEMES ── */
+var THEMES = [
+  {numEn:"Theme 1",numKo:"주제 1",titleEn:"The God Who Hears: Divine Attentiveness",titleKo:"듣는 하나님: 신성한 주의 깊음",
+   en:"<p>The exodus begins not with a miracle but with a verb. Before the burning bush, before the plagues — God hears. Exodus 2:23-25 establishes the character of the God around whom the entire narrative revolves: a God who is genuinely responsive to the condition of creatures, who is affected by human suffering.</p><p>Fretheim's great contribution: \"God heard their groaning\" is not metaphor. The groaning of the enslaved arrives. God is affected. Four verbs: heard, remembered, looked, was concerned (wayyedah — the covenant verb yada, to know relationally).</p><p>The Pharaoh who \"did not know Joseph\" (1:8) — using the same verb — is contrasted with the God who knows Israel (2:25). Empire de-knows. The covenant God knows. A community formed by the God who hears will itself become a community that hears — attentive to the cry of the stranger, the widow, the oppressed within its own gates.</p>",
+   ko:"<p>출애굽은 기적이 아닌 동사로 시작됩니다. 불타는 가시덤불 이전에, 재앙들 이전에 — 하나님이 들으십니다. 출애굽기 2:23-25는 전체 이야기가 그 주위를 맴도는 하나님의 성품을 확립합니다: 피조물의 상태에 진정으로 반응하는 하나님.</p><p>프레트하임의 위대한 기여: \"하나님이 그들의 고통 소리를 들으셨다\"는 은유가 아닙니다. 노예화된 자들의 신음이 도달합니다. 네 동사들: 들으셨고, 기억하셨고, 보셨고, 돌보셨더라(언약 동사 yada, 관계적으로 알다).</p><p>\"요셉을 알지 못하는\"(1:8) 파라오는 이스라엘을 아시는 하나님(2:25)과 대조됩니다. 제국은 앎을 제거합니다. 언약의 하나님은 아십니다.</p>"},
+  {numEn:"Theme 2",numKo:"주제 2",titleEn:"The Divine Name: Identity as Relational Commitment",titleKo:"신성한 이름: 관계적 헌신으로서의 정체성",
+   en:"<p>\"I AM WHO I AM\" — Ehyeh Asher Ehyeh — resists every attempt at translation and every attempt at philosophical capture. God is not giving Moses a definition. God is refusing to be defined. In the ancient Near East, knowing a god's name gave you leverage over it. YHWH refuses this arrangement entirely.</p><p>Brueggemann argues this is an act of divine countertestimony against every religious system that domesticates God. \"I am the LORD\" (Ani YHWH) appears more than 40 times in Exodus alone. Not as a redundant title but as a covenantal signature: whose authority stands behind these actions.</p><p>By the end of Exodus, the reader who has heard it 40 times knows something real about God — not a definition, but a history of locations, actions, and commitments.</p>",
+   ko:"<p>\"나는 스스로 있는 자이니라\" — 에흐예 아쉐르 에흐예 — 는 번역에 대한 모든 시도와 철학적 포착을 거부합니다. 하나님은 모세에게 정의를 주시는 것이 아닙니다. 하나님은 정의되기를 거부하십니다. 고대 근동에서 신의 이름을 아는 것은 그 신에 대한 영향력을 주었습니다.</p><p>브루그만: 이것은 하나님을 가두는 모든 종교 시스템에 반하는 신성한 반증언의 행위입니다. \"나는 야훼이니라\"가 출애굽기에서만 40회 이상 나타납니다 — 언약적 서명으로서.</p><p>출애굽기 마지막에서 그것을 40번 들은 독자는 하나님에 대해 실제로 무언가를 압니다 — 정의가 아니라, 장소들, 행동들, 헌신들의 역사.</p>"},
+  {numEn:"Theme 3",numKo:"주제 3",titleEn:"Empire and Its Victims: Political Theology",titleKo:"제국과 희생자들: 정치신학",
+   en:"<p>Pharaoh is not simply a villain. He is a theological type — representative of what Brueggemann calls \"the royal consciousness\": the ideological system by which imperial power maintains itself by making its own arrangements appear natural, inevitable, and blessed. Empire rules primarily through the management of imagination.</p><p>Moses's vocation is not merely to organize a labor strike. It is to interrupt the royal consciousness — to introduce an alternative consciousness. The burning bush gives Moses a different version of reality: YHWH is sovereign of all creation and Pharaoh is a man who has overreached.</p><p>The Covenant Code (chs 21-23) extends this: Israel is commanded to release slaves after six years, to rest its workers on the Sabbath, not to oppress the foreigner. \"You yourselves know how it feels to be foreigners, because you were foreigners in Egypt\" (23:9). The memory of Egypt is a moral formation.</p>",
+   ko:"<p>파라오는 단순한 악당이 아닙니다. 그는 신학적 유형입니다 — 브루그만이 \"왕실 의식\"이라고 부르는 것의 대표자: 제국적 권력이 자신의 배열을 자연스럽고 불가피한 것으로 보이게 함으로써 스스로를 유지하는 이데올로기적 시스템. 제국은 상상력의 관리를 통해 통치합니다.</p><p>모세의 소명은 왕실 의식을 중단하는 것입니다 — 대안적 의식을 도입하는 것. 불타는 가시덤불은 모세에게 다른 버전의 현실을 줍니다: 야훼가 모든 창조의 주권자이고 파라오가 자신의 권한을 초과한 사람인 버전.</p><p>언약 법전(21-23장): 이스라엘은 나그네를 억압하지 말라고 명령받습니다. \"너희도 이집트 땅에서 나그네였음이니라\"(23:9). 이집트의 기억은 도덕적 형성입니다.</p>"},
+  {numEn:"Theme 4",numKo:"주제 4",titleEn:"The Passover: Substitution, Memory, Formation",titleKo:"유월절: 대속, 기억, 예전적 형성",
+   en:"<p>The Passover is the most institutionally significant event in the entire narrative — not because it is the most dramatic, but because it is the most deliberately designed to be remembered. God gives Israel a meal, a ritual, a liturgy — a structured, embodied, annual practice designed to make the memory present in the body rather than merely preserved in the mind.</p><p>The theological logic: the lamb dies; the household lives. \"When I see the blood, I will pass over you\" (12:13). Not moral perfection, not religious achievement — the blood of a substitute. Paul: \"Christ, our Passover lamb, has been sacrificed\" (1 Cor 5:7).</p><p>The Passover establishes the first calendar. \"This month is to be for you the first month\" (12:2). Liberation resets the clock. Every year, the community re-enters the story. Every year, the story forms them again.</p>",
+   ko:"<p>유월절은 전체 이야기에서 가장 제도적으로 중요한 사건입니다 — 기억되도록 가장 의도적으로 설계되었기 때문입니다. 하나님은 이스라엘에게 식사, 의식, 예전을 주십니다 — 기억을 몸에 현존하도록 만들기 위해 설계된 구조화된, 구현된, 연례 실천.</p><p>신학적 논리: 어린양이 죽고; 가정이 삽니다. \"내가 피를 볼 때에 너희를 넘어가리니\"(12:13). 도덕적 완전성도, 종교적 성취도 아닙니다 — 대리자의 피. 바울: \"우리의 유월절 양 그리스도께서 희생되셨느니라\"(고전 5:7).</p><p>유월절은 첫 번째 달력을 확립합니다. 해방이 시계를 재설정합니다. 매년, 공동체가 이야기 안으로 다시 들어갑니다. 매년, 이야기가 그들을 다시 형성합니다.</p>"},
+  {numEn:"Theme 5",numKo:"주제 5",titleEn:"The Covenant: Grace, Law, and Liberated Life",titleKo:"언약: 은혜, 율법, 그리고 해방된 삶",
+   en:"<p>The Sinai covenant is one of the most misunderstood documents in Christian theology. In Protestant traditions, it has been read as the antithesis of the gospel — a system of merit. This does violence to the text. Read on its own terms, the Sinai covenant is a breathtaking act of divine grace.</p><p>The key is the sequence: Exodus 20:2 precedes 20:3. \"I am the LORD your God, who brought you out of Egypt\" precedes the first commandment. Grace before law. Israel is rescued, and then given the covenant as the shape of the life that rescue makes possible. WHO they are precedes WHAT they do. This is not different from the NT: \"We love because he first loved us\" (1 John 4:19).</p><p>In the Hittite suzerainty treaty, the historical prologue recounts military conquests. In the Sinai covenant, it recounts liberation. One is built on power; the other on grace. One produces fear-based compliance; the other produces gratitude-based love.</p>",
+   ko:"<p>시나이 언약은 기독교 신학에서 가장 오해된 문서 중 하나입니다. 개신교 전통에서 그것은 공로 시스템으로 읽혀왔습니다. 이것은 텍스트에 폭력을 가합니다. 시나이 언약은 신성한 은혜의 숨막히는 행위입니다.</p><p>핵심은 순서입니다: 출애굽기 20:2가 20:3보다 앞서 옵니다. 하나님이 먼저 구원하십니다. 율법은 언약의 조건이 아닙니다. 그것은 구원이 가능하게 한 삶의 형태입니다. \"우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라\"(요일 4:19).</p><p>히타이트 종주 조약에서 역사적 서언은 군사적 정복을 기록합니다. 시나이 언약에서는 해방을 기록합니다. 하나는 권력 위에; 다른 하나는 은혜 위에. 하나는 두려움에 기반한 복종; 다른 하나는 감사에 기반한 사랑.</p>"},
+  {numEn:"Theme 6",numKo:"주제 6",titleEn:"The Tabernacle: God's Chosen Proximity",titleKo:"성막: 하나님의 선택된 근접성",
+   en:"<p>Exodus 29:46 is the theological purpose statement for the entire book: \"They will know that I am the LORD their God, who brought them out of Egypt so that I might dwell among them.\" The exodus was not the goal. It was the path to the goal. The goal is dwelling-with.</p><p>The tabernacle is God's answer to the book's central question: can the God who came down (3:8) stay down? Can the terrible holiness of the divine presence coexist with the ordinary, sinful, gold-calf-making reality of human community? The answer Exodus gives is yes — through mediated access, priesthood, sacrifice, and the architectural choreography of approach.</p><p>John 1:14 is aware of this: \"The Word became flesh and tabernacled among us\" (eskenosen — directly echoing skene, the tabernacle). The incarnation is not a new category of divine action. It is the ultimate expression of tabernacle theology.</p>",
+   ko:"<p>출애굽기 29:46은 책 전체의 신학적 목적 진술입니다: \"그들은 내가 그들 가운데 거하려고 그들을 이집트에서 인도하여 낸 그들의 하나님 야훼인 줄 알리라.\" 출애굽은 목표가 아니었습니다. 목표는 함께 거함입니다.</p><p>성막은 책의 중심 질문에 대한 하나님의 답변입니다: 내려오신 하나님이 계속 내려 계실 수 있는가? 답변은 예스입니다 — 중재된 접근, 제사장직, 희생을 통해.</p><p>요한복음 1:14: \"말씀이 육신이 되어 우리 가운데 거하시매\"(에스케노센 — 성막 skene를 직접 반영함). 성육신은 성막 신학의 궁극적 표현입니다.</p>"},
+  {numEn:"Theme 7",numKo:"주제 7",titleEn:"Formation in the Wilderness: The Discipline of Following",titleKo:"광야의 형성: 따름의 훈련",
+   en:"<p>Exodus ends not with Israel in the promised land but in the wilderness, following a cloud. This is a deliberate theological statement: the life of the covenant community is characterized not by arrival but by following. Formation is the daily discipline of looking up, seeing where the cloud is, and moving in that direction.</p><p>The manna is the pedagogical center of the wilderness formation (ch 16). Israel spent four centuries in Egypt, where food security was an instrument of imperial control. The manna system dismantles this entirely. You cannot accumulate. You can only receive, day by day, from the God who provides. Anti-imperial food logic, embodied in a daily practice.</p><p>Coleman's principle of association illuminates this period: the extended time of embodied co-presence with God in which the community's identity is formed through shared experience. Formation is not primarily a cognitive process. It is dispositional: the development of the capacity to follow.</p>",
+   ko:"<p>출애굽기는 이스라엘이 약속의 땅이 아닌 광야에서 구름을 따르는 것으로 끝납니다. 이것은 의도적인 신학적 진술입니다: 언약 공동체의 삶은 도달이 아니라 따름으로 특징지어집니다. 형성은 올려다보고, 구름이 어디에 있는지 보고, 그 방향으로 움직이는 일상적 훈련입니다.</p><p>만나는 광야 형성의 교육적 중심입니다(16장). 이집트에서 식량 안보는 제국적 통제의 도구였습니다. 만나 시스템은 이것을 완전히 해체합니다. 당신은 축적할 수 없습니다. 날마다 받을 수 있을 뿐입니다.</p><p>콜만의 교제 원리: 공동체의 정체성이 공유된 경험을 통해 형성되는 하나님과의 구현된 공존의 기간. 형성은 주로 인지적 과정이 아닙니다. 그것은 기질적 과정입니다: 따를 수 있는 능력의 발전.</p>"}
+];
+
+function buildThemeCards() {
+  var c = document.getElementById("theme-cards");
+  if(!c) return;
+  c.innerHTML = "";
+  THEMES.forEach(function(t, i){
+    var div = document.createElement("div");
+    div.className = "theme-card";
+    var num = lang==="ko" ? t.numKo : t.numEn;
+    var title = lang==="ko" ? t.titleKo : t.titleEn;
+    var body = lang==="ko" ? t.ko : t.en;
+    div.innerHTML = '<button class="theme-head"><div><span class="theme-num">'+num+'</span><span class="theme-title">'+title+'</span></div><span class="theme-arrow">&#9660;</span></button><div class="theme-body" style="display:none">'+body+'</div>';
+    div.querySelector(".theme-head").addEventListener("click", function(){
+      div.classList.toggle("open");
+      var body = div.querySelector(".theme-body");
+      body.style.display = div.classList.contains("open") ? "block" : "none";
+    });
+    c.appendChild(div);
+  });
+}
+
+/* ── QUIZ ── */
+var QUIZ = [
+  {qEn:"What is the theological significance of the Hebrew title 'Shemot' (Names) for the book of Exodus?",
+   qKo:"출애굽기의 히브리어 제목 '쉐모트(이름들)'의 신학적 의미는 무엇인가?",
+   opts:[
+     {en:"It refers to the names of the Ten Commandments given at Sinai.",ko:"시나이에서 주어진 십계명의 이름들을 가리킨다."},
+     {en:"It declares that God names and remembers those whom empire has made nameless.",ko:"하나님은 제국이 이름을 지운 자들을 명명하고 기억하신다는 것을 선언한다."},
+     {en:"It is simply a cataloguing device used by ancient scribes.",ko:"고대 서기관들이 사용한 단순한 목록화 도구이다."},
+     {en:"It refers to the names of the twelve tribes who left Egypt.",ko:"이집트를 떠난 열두 지파의 이름들을 가리킨다."}
+   ],correct:1,
+   expEn:"The title 'Shemot' (Names) signals this is the book where the nameless are named, the forgotten are remembered, the invisible are seen. The contrast with Pharaoh — who 'did not know Joseph' (1:8), using the covenant verb yada — is explicit: empire de-names, while the covenant God names and knows.",
+   expKo:"'쉐모트(이름들)'라는 제목은 이 책이 이름 없는 자들에게 이름이 주어지고, 잊혀진 자들이 기억되는 책임을 알립니다. '요셉을 알지 못하는'(1:8) 파라오와의 대조 — 언약 동사 yada를 사용하여 — 는 명시적입니다: 제국은 이름을 지우지만, 언약의 하나님은 이름 짓고 아십니다."},
+  {qEn:"In Exodus 3:7-14, what does 'I AM WHO I AM' (Ehyeh Asher Ehyeh) primarily reveal?",
+   qKo:"출애굽기 3:7-14에서 '나는 스스로 있는 자이니라'(에흐예 아쉐르 에흐예)가 주로 드러내는 것은?",
+   opts:[
+     {en:"God's philosophical essence as pure, timeless Being.",ko:"순수하고 시간을 초월한 존재로서 하나님의 철학적 본질."},
+     {en:"God's irreducible freedom and covenantal commitment to be present as who God will be.",ko:"하나님의 환원 불가능한 자유와 언약적 헌신."},
+     {en:"A formula allowing Moses to invoke God's power against Pharaoh.",ko:"모세가 파라오에 대해 하나님의 능력을 부를 수 있게 하는 공식."},
+     {en:"A reference to God's eternal pre-existence before creation.",ko:"창조 이전 하나님의 영원한 선재에 대한 언급."}
+   ],correct:1,
+   expEn:"Brueggemann argues this is an act of divine countertestimony: God refuses to be named and thereby managed. The name is a covenantal commitment — 'I will be present as who I will be' — not a metaphysical definition. You will know God's WHO by watching what God does, not by possessing a formula.",
+   expKo:"브루그만: 이것은 신성한 반증언의 행위입니다. 하나님은 이름 지어지고 관리되기를 거부하십니다. 이름은 언약적 헌신입니다 — 형이상학적 정의가 아닙니다. 당신은 공식을 소유함으로써가 아니라 하나님이 무엇을 하시는지 관찰함으로써 하나님의 WHO를 알게 됩니다."},
+  {qEn:"According to Terence Fretheim, what does the phrase 'I have come down' (Exodus 3:8) reveal about God?",
+   qKo:"테렌스 프레트하임에 따르면, '내가 내려와서'(출 3:8)가 하나님에 대해 드러내는 것은?",
+   opts:[
+     {en:"That God temporarily abandoned transcendence to deal with a crisis.",ko:"하나님이 위기를 다루기 위해 일시적으로 초월을 포기했다는 것."},
+     {en:"That God is genuinely, relationally present — moved by the condition of creatures.",ko:"하나님이 진정으로, 관계적으로 현존하신다는 것 — 피조물의 상태에 의해 움직이신다는 것."},
+     {en:"That God physically descended from a heavenly location above the clouds.",ko:"하나님이 구름 위의 천상 위치에서 물리적으로 내려오셨다는 것."},
+     {en:"That God delegated the task of liberation to angels who came down to Egypt.",ko:"하나님이 해방의 임무를 이집트에 내려온 천사들에게 위임했다는 것."}
+   ],correct:1,
+   expEn:"Fretheim rejects classical divine impassibility when applied to the OT. 'I have come down' is a genuine relational movement. God chooses to be present in a costly, vulnerable way — genuinely affected by what happens to creatures. The tabernacle embodies this: God in a portable tent, among a wandering people.",
+   expKo:"프레트하임은 구약에 적용될 때 고전적인 신성한 불가동성을 거부합니다. '내가 내려와서'는 진정한 관계적 움직임입니다. 하나님은 값비싸고 연약한 방식으로 현존하기를 선택하십니다. 성막이 이것을 구현합니다: 방랑하는 백성들 가운데 이동식 천막 안의 하나님."},
+  {qEn:"What is the structural significance of Exodus 20:2 preceding the Ten Commandments?",
+   qKo:"십계명 앞에 오는 출애굽기 20:2의 구조적 중요성은 무엇인가?",
+   opts:[
+     {en:"It introduces the legal system Israel must fulfill to earn God's protection.",ko:"이스라엘이 하나님의 보호를 얻기 위해 이행해야 하는 법적 시스템을 소개한다."},
+     {en:"It establishes that law comes after grace — Israel is rescued first, then given the covenant shape for liberated life.",ko:"율법이 은혜 후에 온다는 것을 확립한다 — 이스라엘이 먼저 구원받고, 그 후에 해방된 삶을 위한 언약의 형태가 주어진다."},
+     {en:"It identifies God as the author of the commandments to distinguish them from Mosaic law.",ko:"모세 율법과 구분하기 위해 하나님을 계명의 저자로 확인한다."},
+     {en:"It provides historical context for students who may not know the God of Israel.",ko:"이스라엘의 하나님이 누구인지 모를 수 있는 학생들을 위한 역사적 맥락을 제공한다."}
+   ],correct:1,
+   expEn:"Exodus 20:2 — 'I am the LORD your God, who brought you out of Egypt' — is the historical prologue that precedes every commandment. God rescues first; then gives the law as the shape of liberated life. WHO they are (liberated people) precedes WHAT they do (obey). Identity precedes ethics.",
+   expKo:"출애굽기 20:2 — '나는 너를 이집트 땅에서 인도하여 낸 네 하나님 야훼니라' — 는 모든 계명 앞에 오는 역사적 서언입니다. 하나님이 먼저 구원하십니다. 그들이 누구인지(해방된 백성)가 그들이 무엇을 하는지(순종)보다 앞섭니다."},
+  {qEn:"How does Robert Coleman's principle of 'reproduction' apply to Exodus 19:6?",
+   qKo:"로버트 콜만의 '재생산' 원리가 출애굽기 19:6에 어떻게 적용되는가?",
+   opts:[
+     {en:"It applies because Israel was commanded to have many children to populate the land.",ko:"이스라엘이 약속의 땅에 거주하기 위해 많은 자녀를 낳으라고 명령받았기 때문에 적용된다."},
+     {en:"'A kingdom of priests' means every Israelite becomes a formational community capable of transmitting covenant life to others.",ko:"'제사장 나라'는 모든 이스라엘인이 언약의 삶을 다른 이들에게 전달할 수 있는 형성적 공동체가 됨을 의미한다."},
+     {en:"It applies because Moses trained twelve disciples who then trained twelve more.",ko:"모세가 나중에 열두 명을 더 훈련시킨 열두 제자를 훈련시켰기 때문에 적용된다."},
+     {en:"Coleman's principles apply only to the New Testament and cannot be mapped onto Exodus.",ko:"콜만의 원리들은 신약에만 적용되며 출애굽기에는 대응될 수 없다."}
+   ],correct:1,
+   expEn:"Coleman's final principle — reproduction — is the goal toward which all formation points: not a cohort of well-formed individuals, but a community capable of forming others. Exodus 19:6: 'a kingdom of priests and a holy nation.' Every Israelite a priest — a mediator between God and the world. The formation vision is multiplication, not individual excellence.",
+   expKo:"콜만의 마지막 원리 — 재생산 — 은 모든 형성이 가리키는 목표입니다. 출애굽기 19:6: '제사장 나라와 거룩한 백성'. 모든 이스라엘인이 제사장 — 하나님과 세상 사이의 중재자. 형성의 비전은 개인적 탁월함이 아니라 배가입니다."},
+  {qEn:"The golden calf episode (Exodus 32) is described as a triadic fracture. What is fractured in the WHERE dimension?",
+   qKo:"금송아지 사건(출 32장)이 '삼중 균열'로 묘사됩니다. WHERE 차원에서 균열된 것은?",
+   opts:[
+     {en:"Israel breaks its geographic covenant with the land of Canaan.",ko:"이스라엘이 가나안 땅과의 지리적 언약을 파기한다."},
+     {en:"Israel replaces the mobile, uncontrollable presence of the living God with a fixed, manageable idol.",ko:"이스라엘이 살아계신 하나님의 이동식이고 통제할 수 없는 현존을 고정적이고 관리 가능한 우상으로 대체한다."},
+     {en:"Moses breaks the tablets of the law at the foot of the mountain.",ko:"모세가 산 아래에서 율법의 돌판을 깨뜨린다."},
+     {en:"The tabernacle construction is halted, removing God's planned dwelling place.",ko:"성막 건축이 중단되어 하나님의 계획된 거처가 제거된다."}
+   ],correct:1,
+   expEn:"In the WHERE dimension, Israel trades the portable, vulnerable, uncontrollable presence of YHWH for a golden calf: fixed, immobile, domesticated, manageable. The WHO fracture: Israel defines God instead of being defined by God. The WHAT fracture: revelry instead of priestly mediation. All three dimensions break simultaneously.",
+   expKo:"WHERE 차원에서 이스라엘은 야훼의 이동식이고 통제할 수 없는 현존을 금송아지와 교환합니다: 고정적이고, 관리 가능한. WHO 균열: 이스라엘이 하나님에 의해 정의되는 대신 하나님을 정의합니다. WHAT 균열: 제사장적 중재 대신 흥청망청. 세 차원이 동시에 무너집니다."},
+  {qEn:"What is the theological significance of the tabernacle being a tent rather than a permanent temple?",
+   qKo:"성막이 영구적인 신전이 아닌 천막이라는 것의 신학적 의미는 무엇인가?",
+   opts:[
+     {en:"It indicates that Israel's worship was less developed than that of surrounding nations.",ko:"이스라엘의 예배가 주변 나라들보다 덜 발전했음을 나타낸다."},
+     {en:"God's WHERE is not fixed to any territory or empire — God travels with the people wherever they go.",ko:"하나님의 WHERE는 어떤 영토나 제국에도 고정되어 있지 않습니다 — 하나님이 백성과 함께 이동하십니다."},
+     {en:"The Israelites lacked the resources and skills to build a permanent structure.",ko:"이스라엘인들이 영구적인 구조물을 짓기 위한 자원과 기술이 부족했다."},
+     {en:"A tent could be hidden more easily from enemy armies during the wilderness period.",ko:"광야 시기에 천막은 적군으로부터 더 쉽게 숨길 수 있었다."}
+   ],correct:1,
+   expEn:"The gods of Egypt lived in fixed stone temples — permanently rooted to specific territories, legitimating the state. YHWH refuses this arrangement. The portable tent declares: God's address is not fixed to any territory or political power. Fretheim calls this 'divine vulnerability.' John 1:14 picks this up: 'The Word tabernacled among us' (eskenosen).",
+   expKo:"이집트의 신들은 고정된 석조 신전에 살았습니다 — 특정 영토에 영구적으로 뿌리를 내리고, 국가의 정당화 역할을 했습니다. 야훼는 이 배열을 거부하십니다. 이동식 천막은 선언합니다: 하나님의 주소는 어떤 영토, 제국에도 고정되어 있지 않습니다. 요한복음 1:14: '말씀이 육신이 되어 우리 가운데 거하시매'(에스케노센)."}
+];
+
+var curQ = 0;
+var answers = [];
+var answered = [];
+
+function initQuiz() {
+  curQ = 0;
+  answers = new Array(QUIZ.length).fill(-1);
+  answered = new Array(QUIZ.length).fill(false);
+  buildQuizProgress();
+  buildQuizCards();
+  document.getElementById("quiz-result").classList.remove("show");
+  document.getElementById("quiz-result").style.display = "none";
+  document.getElementById("quiz-progress").style.display = "flex";
+}
+
+function buildQuizProgress() {
+  var p = document.getElementById("quiz-progress");
+  p.innerHTML = "";
+  QUIZ.forEach(function(_, i){
+    var d = document.createElement("div");
+    d.className = "qp-dot" + (i===0 ? " current" : "");
+    d.id = "dot-" + i;
+    p.appendChild(d);
+  });
+}
+
+function buildQuizCards() {
+  var c = document.getElementById("quiz-cards");
+  c.innerHTML = "";
+  QUIZ.forEach(function(q, qi){
+    var card = document.createElement("div");
+    card.className = "q-card" + (qi===0 ? " active" : "");
+    card.id = "qcard-" + qi;
+
+    var optHtml = q.opts.map(function(o, oi){
+      return '<button class="q-opt" id="opt-'+qi+'-'+oi+'"><span class="opt-circle">'+String.fromCharCode(65+oi)+'</span><span><span class="opt-en">'+o.en+'</span><span class="opt-ko">'+o.ko+'</span></span></button>';
+    }).join("");
+
+    var prevDisabled = qi===0 ? " disabled" : "";
+    var nextLabel = qi===QUIZ.length-1 ? "See Results" : "Next &rarr;";
+    var nextLabelKo = qi===QUIZ.length-1 ? "결과 보기" : "다음 &rarr;";
+
+    card.innerHTML =
+      '<div class="q-num">Question '+(qi+1)+' of '+QUIZ.length+'</div>'+
+      '<div class="q-text">'+q.qEn+'</div>'+
+      '<div class="q-text-ko">'+q.qKo+'</div>'+
+      '<div class="q-opts">'+optHtml+'</div>'+
+      '<div class="q-exp" id="exp-'+qi+'"><div class="exp-head">EXPLANATION · 해설</div><p class="exp-en">'+q.expEn+'</p><p class="exp-ko">'+q.expKo+'</p></div>'+
+      '<div class="quiz-nav">'+
+      '<button class="qbtn sec" id="prev-'+qi+'"'+prevDisabled+'>&larr; Previous</button>'+
+      '<button class="qbtn pri" id="next-'+qi+'">'+nextLabel+'</button>'+
+      '</div>';
+
+    // Option clicks
+    q.opts.forEach(function(_, oi){
+      var optEl = card.querySelector("#opt-"+qi+"-"+oi);
+      optEl.addEventListener("click", function(){ selectAnswer(qi, oi); });
+    });
+    card.querySelector("#prev-"+qi).addEventListener("click", function(){ navQ(qi, -1); });
+    card.querySelector("#next-"+qi).addEventListener("click", function(){ navQ(qi, 1); });
+
+    c.appendChild(card);
+  });
+  refreshQuizLang();
+}
+
+function refreshQuizLang() {
+  QUIZ.forEach(function(_, qi){
+    var card = document.getElementById("qcard-"+qi);
+    if(!card) return;
+    var textEn = card.querySelector(".q-text");
+    var textKo = card.querySelector(".q-text-ko");
+    if(textEn) textEn.style.display = lang==="ko" ? "none" : "block";
+    if(textKo) textKo.style.display = lang==="ko" ? "block" : "none";
+    card.querySelectorAll(".opt-en").forEach(function(e){ e.style.display = lang==="ko"?"none":"inline"; });
+    card.querySelectorAll(".opt-ko").forEach(function(e){ e.style.display = lang==="ko"?"block":"none"; });
+    var expEn = card.querySelector(".exp-en");
+    var expKo = card.querySelector(".exp-ko");
+    if(expEn) expEn.style.display = lang==="ko" ? "none" : "block";
+    if(expKo) expKo.style.display = lang==="ko" ? "block" : "none";
+    // nav buttons
+    var prev = card.querySelector("[id^='prev-']");
+    var next = card.querySelector("[id^='next-']");
+    if(prev) prev.innerHTML = lang==="ko" ? "&larr; 이전" : "&larr; Previous";
+    if(next){
+      var isLast = qi===QUIZ.length-1;
+      next.innerHTML = lang==="ko" ? (isLast?"결과 보기":"다음 &rarr;") : (isLast?"See Results":"Next &rarr;");
+    }
+    var qnum = card.querySelector(".q-num");
+    if(qnum) qnum.textContent = lang==="ko" ? (QUIZ.length+"문항 중 "+(qi+1)+"번") : ("Question "+(qi+1)+" of "+QUIZ.length);
+  });
+  // retake
+  var rb = document.getElementById("retake-btn");
+  if(rb) rb.textContent = lang==="ko" ? "다시 풀기" : "Retake Quiz";
+  var rt = document.getElementById("res-title");
+  if(rt) rt.textContent = lang==="ko" ? "퀴즈 완료!" : "Quiz Complete!";
+}
+
+function selectAnswer(qi, oi) {
+  if(answered[qi]) return;
+  answers[qi] = oi;
+  answered[qi] = true;
+  var card = document.getElementById("qcard-"+qi);
+  for(var i=0;i<QUIZ[qi].opts.length;i++){
+    var el = document.getElementById("opt-"+qi+"-"+i);
+    if(el){
+      el.classList.add("disabled");
+      if(i===QUIZ[qi].correct) el.classList.add("correct");
+      else if(i===oi) el.classList.add("wrong");
+    }
+  }
+  var exp = document.getElementById("exp-"+qi);
+  if(exp) { exp.classList.add("show"); refreshQuizLang(); }
+  var dot = document.getElementById("dot-"+qi);
+  if(dot) { dot.classList.add("done"); dot.classList.remove("current"); }
+}
+
+function navQ(qi, dir) {
+  var next = qi + dir;
+  var card = document.getElementById("qcard-"+qi);
+  if(card) card.classList.remove("active");
+  var dot = document.getElementById("dot-"+qi);
+  if(dot) dot.classList.remove("current");
+  if(next >= QUIZ.length) { showResult(); return; }
+  if(next < 0) return;
+  var nc = document.getElementById("qcard-"+next);
+  if(nc) nc.classList.add("active");
+  var nd = document.getElementById("dot-"+next);
+  if(nd) nd.classList.add("current");
+  curQ = next;
+  window.scrollTo({top: document.getElementById("nav").offsetTop - 8, behavior:"smooth"});
+}
+
+function showResult() {
+  document.querySelectorAll(".q-card").forEach(function(c){ c.classList.remove("active"); });
+  var score = answers.filter(function(a,i){ return a===QUIZ[i].correct; }).length;
+  var pct = Math.round(score/QUIZ.length*100);
+  var res = document.getElementById("quiz-result");
+  res.style.display = "block";
+  res.classList.add("show");
+  var ring = document.getElementById("score-ring");
+  ring.textContent = score+"/"+QUIZ.length;
+  ring.style.background = "conic-gradient(var(--gold) "+pct*3.6+"deg, var(--sand) "+pct*3.6+"deg)";
+  var msgs = [
+    {en:"Keep studying — the text has more to offer.",ko:"계속 공부하세요 — 텍스트는 더 많은 것을 제공합니다."},
+    {en:"Good foundation. Review the themes to deepen understanding.",ko:"좋은 기초입니다. 이해를 심화하기 위해 주제들을 복습하십시오."},
+    {en:"Strong grasp of Exodus theology. Well done.",ko:"출애굽기 신학을 잘 이해하고 있습니다. 잘하셨습니다."},
+    {en:"Excellent. You are ready for deeper formation work.",ko:"탁월합니다. 더 깊은 형성 작업을 위한 준비가 되었습니다."}
+  ];
+  var lvl = pct<40?0:pct<60?1:pct<90?2:3;
+  document.getElementById("res-msg").textContent = msgs[lvl][lang]||msgs[lvl].en;
+  document.getElementById("res-ko").textContent = lang==="ko" ? (QUIZ.length+"문항 중 "+score+"개 정답") : (score+" correct out of "+QUIZ.length);
+  document.getElementById("quiz-progress").style.display = "none";
+}
+
+document.getElementById("retake-btn").addEventListener("click", function(){ initQuiz(); });
+
+/* ── INIT ── */
+buildTorahTable();
+buildEchoesTable();
+buildKsuwt();
+buildNarrativeCards();
+buildThemeCards();
+initQuiz();
+
+})(); // end IIFE
+</script>
+</body>
+</html>
